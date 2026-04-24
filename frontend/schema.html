@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Response Schema | Graph Analyzer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@400;600&family=Fira+Code&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #F5F7FA;
+            --header-bg: #2F4F6F;
+            --header-text: #ffffff;
+            --row-alt: #fcfcfc;
+            --row-hover: #f1f5f9;
+            --type-highlight: #d35400;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --highlight-bg: #fffbf0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .schema-container {
+            width: 100%;
+            max-width: 900px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--header-bg);
+            text-align: center;
+        }
+
+        .table-wrapper {
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        thead {
+            background-color: var(--header-bg);
+            color: var(--header-text);
+        }
+
+        th {
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.95rem;
+            vertical-align: middle;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--row-alt);
+        }
+
+        tbody tr:hover {
+            background-color: var(--row-hover);
+        }
+
+        /* Monospace Field Column */
+        .field-name {
+            font-family: 'Fira Code', monospace;
+            color: var(--header-bg);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Highlighted Type Column */
+        .field-type {
+            color: var(--type-highlight);
+            font-weight: 600;
+            font-size: 0.85rem;
+            background: rgba(211, 84, 0, 0.05);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .description {
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Bonus: Highlight user details rows */
+        .user-detail-row {
+            background-color: var(--highlight-bg) !important;
+        }
+
+        .user-detail-row:hover {
+            background-color: #fff8e1 !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            th, td {
+                padding: 0.75rem 1rem;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="schema-container">
+        <h1>Response Schema</h1>
+        
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Field</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="user-detail-row">
+                        <td class="field-name">user_id</td>
+                        <td><span class="field-type">string</span></td>
+                        <td class="description">Identifier in format: "TanmayDevra_09082005"</td>
+                    </tr>
+                    <tr class="user-detail-row">
+                        <td class="field-name">email_id</td>
+                        <td><span class="field-type">string</span></td>
+                        <td class="description">Contact email: "td4153@srmist.edu.in"</td>
+                    </tr>
+                    <tr class="user-detail-row">
+                        <td class="field-name">college_roll_number</td>
+                        <td><span class="field-type">string</span></td>
+                        <td class="description">Academic roll number: "RA2311003010880"</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">hierarchies</td>
+                        <td><span class="field-type">array</span></td>
+                        <td class="description">Array of hierarchy objects containing root, tree, and depth for each valid component.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">invalid_entries</td>
+                        <td><span class="field-type">string[]</span></td>
+                        <td class="description">List of input strings that failed validation (e.g., incorrect format).</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">duplicate_edges</td>
+                        <td><span class="field-type">string[]</span></td>
+                        <td class="description">List of edges that were ignored because they appeared multiple times.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">summary</td>
+                        <td><span class="field-type">object</span></td>
+                        <td class="description">Global metrics including total_trees, total_cycles, and the largest_tree_root.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>

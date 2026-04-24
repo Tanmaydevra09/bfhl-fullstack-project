@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRM Full Stack Engineering Challenge</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Identity Section -->
+        <header class="identity-card">
+            <h1>TanmayDevra_09082005</h1>
+            <p>td4153@srmist.edu.in</p>
+            <p class="roll">RA2311003010880</p>
+        </header>
+
+        <main>
+            <!-- Input Section -->
+            <section class="card input-card">
+                <h2>Graph Edge Input</h2>
+                <div class="input-group">
+                    <label for="jsonInput">Input JSON Array (e.g., ["A->B", "A->C", "B->D"])</label>
+                    <textarea id="jsonInput" placeholder='["A->B", "B->C", "B->D"]'>["A->B", "A->C", "B->D"]</textarea>
+                    <p id="errorHint" class="hint hidden"></p>
+                </div>
+                <button id="submitBtn">
+                    <span id="btnText">Analyze Graph</span>
+                    <div id="loader" class="loader hidden"></div>
+                </button>
+            </section>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section hidden">
+                
+                <!-- Summary Section -->
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <h3>Total Trees</h3>
+                        <p id="totalTrees">0</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Total Cycles</h3>
+                        <p id="totalCycles">0</p>
+                    </div>
+                    <div class="summary-card highlight">
+                        <h3>Largest Tree Root</h3>
+                        <p id="largestRoot">-</p>
+                    </div>
+                </div>
+
+                <div class="details-layout">
+                    <!-- Hierarchies -->
+                    <div class="card detail-card main-detail">
+                        <h3>Hierarchies</h3>
+                        <div id="hierarchyContainer" class="hierarchy-list"></div>
+                    </div>
+
+                    <div class="side-details">
+                        <!-- Invalid Entries -->
+                        <div class="card detail-card">
+                            <h3>Invalid Entries</h3>
+                            <div id="invalidEntries" class="badge-list"></div>
+                        </div>
+
+                        <!-- Duplicate Edges -->
+                        <div class="card detail-card">
+                            <h3>Duplicate Edges</h3>
+                            <div id="duplicateEdges" class="badge-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
